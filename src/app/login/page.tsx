@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { LoginForm } from "@/features/auth/login-form";
 import { getCurrentUser } from "@/features/auth/session";
 
@@ -22,6 +23,15 @@ export default async function LoginPage() {
           </p>
         </div>
         <LoginForm />
+        <p className="mt-6 text-center text-sm text-slate-600">
+          Belum punya akun?{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-slate-950 underline underline-offset-4"
+          >
+            Daftar staff
+          </Link>
+        </p>
       </section>
     </main>
   );

@@ -14,6 +14,7 @@ Aplikasi internal untuk mengumpulkan ide, kritik dan saran, serta laporan fraud 
 ## Alur Role
 
 - `ADMIN`: bisa melihat semua riwayat pengisian dan memfilter berdasarkan divisi atau user.
+- `ADMIN`: bisa mengelola user dan divisi melalui `/admin/users`.
 - `USER`: hanya bisa membuat laporan dan melihat riwayat miliknya sendiri.
 - User memiliki `division_id`, sehingga data dapat dikelompokkan berdasarkan divisi.
 - Laporan `FRAUD` dapat memiliki foto bukti.
@@ -37,6 +38,11 @@ storage/                  # File upload lokal, tidak masuk git
 ## Setup Lokal
 
 Pastikan PostgreSQL sudah berjalan dan `DATABASE_URL` di `.env.local` sudah benar.
+Tambahkan juga kode registrasi staff:
+
+```txt
+REGISTER_CODE="STAFF-REGISTER-2026"
+```
 
 Jalankan migration:
 
@@ -79,7 +85,5 @@ http://localhost:3000
 
 1. Admin update status laporan.
 2. Komentar atau tindak lanjut dari admin.
-3. Manajemen user dan divisi.
-4. Import user massal dari CSV.
-5. Audit log untuk perubahan status.
-6. Dashboard ringkas untuk manager.
+3. Audit log untuk perubahan status.
+4. Dashboard ringkas untuk manager.

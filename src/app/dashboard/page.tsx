@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FileText, LogOut, Plus } from "lucide-react";
+import { FileText, LogOut, Plus, Users } from "lucide-react";
 import { logoutAction } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
 import {
@@ -52,6 +52,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            {user.role === "ADMIN" ? (
+              <Link
+                href="/admin/users"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              >
+                <Users className="size-4" />
+                Kelola user
+              </Link>
+            ) : null}
             <Link
               href="/submissions/new"
               className="inline-flex h-10 items-center gap-2 rounded-md bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"

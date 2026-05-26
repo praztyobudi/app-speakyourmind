@@ -2,12 +2,42 @@ import "server-only";
 
 import { and, eq, gt } from "drizzle-orm";
 import { db } from "@/db";
-import { sessions, users } from "@/db/schema";
+import { divisions, sessions, users } from "@/db/schema";
 
 export async function findUserByUsername(username: string) {
   return db.query.users.findFirst({
     where: eq(users.username, username.toLowerCase()),
   });
+}
+
+export async function findDivisionsForRegister() {
+  return db
+    .select({
+      id: divisions.id,
+      name: divisions.name,
+    })
+    .from(divisions)
+    .orderBy(divisions.name);
+}
+
+export async function insertRegisteredUser(input: {
+  name: string;
+  username: string;
+  passwordHash: string;
+  divisionId: string;
+}) {
+  const [user] = await db
+    .insert(users)
+    .values({
+      name: input.name,
+      username: input.username,
+      passwordHash: input.passwordHash,
+      divisionId: input.divisionId,
+      role: "USER",
+    })
+    .returning({ id: users.id });
+
+  return user;
 }
 
 export async function findValidSession(tokenHash: string) {
